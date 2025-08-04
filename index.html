@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Brain Simulation</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0a0a0a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #00ffee;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .brain-container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/3/31/Human_Brain_Silhouette.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      margin: 0 auto;
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    .neuron {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #00ffcc;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #00ffee;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .neuron.active {
+      transform: scale(1.8);
+      background: #ff00cc;
+      box-shadow: 0 0 15px #ff00cc;
+    }
+
+    .neuron:nth-child(1) { top: 30%; left: 40%; }
+    .neuron:nth-child(2) { top: 50%; left: 60%; }
+    .neuron:nth-child(3) { top: 70%; left: 30%; }
+    .neuron:nth-child(4) { top: 40%; left: 70%; }
+    .neuron:nth-child(5) { top: 60%; left: 45%; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.2em;
+      min-height: 30px;
+      color: #00ffee;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brain-container">
+      <div class="neuron"></div>
+      <div class="neuron"></div>
+      <div class="neuron"></div>
+      <div class="neuron"></div>
+      <div class="neuron"></div>
+    </div>
+    <div class="message" id="aiMessage">Click a neuron to activate AI...</div>
+  </div>
+
+  <audio id="sound" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
+
+  <script>
+    const neurons = document.querySelectorAll('.neuron');
+    const message = document.getElementById('aiMessage');
+    const sound = document.getElementById('sound');
+
+    const responses = [
+      "Processing your request...",
+      "Analyzing data...",
+      "Yes, I understand.",
+      "Memory access granted.",
+      "Running neural check...",
+      "Smart response initiated.",
+    ];
+
+    neurons.forEach((neuron, index) => {
+      neuron.addEventListener('click', () => {
+        // Animate neuron
+        neuron.classList.add('active');
+        setTimeout(() => neuron.classList.remove('active'), 500);
+
+        // Play sound
+        sound.currentTime = 0;
+        sound.play();
+
+        // Show random message
+        const reply = responses[Math.floor(Math.random() * responses.length)];
+        message.textContent = reply;
+      });
+    });
+  </script>
+</body>
+</html>
